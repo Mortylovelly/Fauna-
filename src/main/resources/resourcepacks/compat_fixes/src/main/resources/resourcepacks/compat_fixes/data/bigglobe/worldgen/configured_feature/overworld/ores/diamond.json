@@ -1,0 +1,20 @@
+{
+  "type": "bigglobe:ore",
+  "config": {
+    "seed": "diamond",
+    "blocks": {
+      "#bigglobe:stone_ore_replaceables": "minecraft:diamond_ore",
+      "#bigglobe:deepslate_ore_replaceables": "minecraft:deepslate_diamond_ore"
+    },
+    "chance": [
+      "double depth = `bigglobe:approximate_distance_below_surface`",
+      "return(depth >= 96.0L && depth <= 224.0L ? 0.021375L + (0.05985L - 0.021375L) * unmixLinear(96.0L, 224.0L, depth) : 0.0L)"
+    ],
+    "radius": {
+      "type": "average",
+      "min": 1.2,
+      "max": 3.5,
+      "average": 2.1
+    }
+  }
+}

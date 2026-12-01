@@ -1,0 +1,20 @@
+{
+  "type": "bigglobe:ore",
+  "config": {
+    "seed": "gold",
+    "blocks": {
+      "#bigglobe:stone_ore_replaceables": "minecraft:gold_ore",
+      "#bigglobe:deepslate_ore_replaceables": "minecraft:deepslate_gold_ore"
+    },
+    "chance": [
+      "double depth = `bigglobe:approximate_distance_below_surface`",
+      "return(depth >= 64.0L && depth <= 192.0L ? 0.047025L + (0.1026L - 0.047025L) * unmixLinear(64.0L, 192.0L, depth) : 0.0L)"
+    ],
+    "radius": {
+      "type": "average",
+      "min": 1.5,
+      "max": 4.5,
+      "average": 2.6
+    }
+  }
+}

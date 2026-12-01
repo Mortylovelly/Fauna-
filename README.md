@@ -9,24 +9,41 @@ Targeted compatibility, fauna-balancing and stability fixes for the Mortylovelly
 - Fabric API: 0.92.12+1.20.1
 - Java bytecode target: 17
 - Gradle/Loom runtime: Java 21
-- Fix version: 0.4.14
+- Fix version: 0.4.16
 
 ## Big Globe ore compatibility
 
-The built-in compatibility resource pack adapts ore generation to the Big Globe 5.3.2 scripted chunk generator.
+All Big Globe 5.3.2 ore overrides now live inside Fix's built-in `compat_fixes` resource pack, registered as `ALWAYS_ENABLED`. No separate ore-balancing datapack is required. The pack extends Big Globe's existing Overworld ore tag additively, so the eight vanilla ore entries remain present and five supported Create/Create Nuclear features are registered as additional rock replacers.
 
-- Restores diamond and redstone generation at depths reachable with the pack's Overworld lower bound of Y=-160.
-- Registers Create zinc in Big Globe's rock-replacer pipeline, retaining its source Y range and approximately matching its original vein density and size.
-- Registers Create Nuclear uranium and lead. Uranium retains its original triangular height profile; lead uses two independent Big Globe ore passes to reproduce the original average count of 10 veins per chunk.
-- Registers Create Nuclear autunite as a rare rock-replacer feature to preserve the ore-bearing part of its striated overworld generation.
-- BetterNether world-generation compatibility is intentionally excluded. The compatibility resource pack contains no BetterNether block or biome references, so it can load with BetterNether absent.
-- Adds Create stone variants to Big Globe's ore-replaceable block tag as an additional host-block compatibility safeguard.
+### Overworld vanilla ores
 
-Create Nuclear 1.4.1's generated worldgen data contains uranium, lead and striated autunite generation. Thorium and nitrate are not registered as ore-generation features in that version, so this compatibility pack does not invent generation for them.
+The previous v22 datapack balance is now applied by Fix itself:
+- Coal and copper chance are an additional 5% lower than v21; compared with v20 the final chance multiplier is 0.665 (33.5% lower).
+- Iron, gold, diamond, redstone, lapis and emerald chance are an additional 5% lower than v21; compared with v20 the final chance multiplier is 0.855 (14.5% lower).
+- Coal vein average radius: 3.2 (reduced from 3.8); copper: 2.8 (reduced from 3.3).
+- Final average radii: iron 2.7, gold 2.6, diamond 2.1, redstone 3.2, lapis 3.7, emerald 2.3.
+- Original depth bands, surface-distance logic, lapis ocean/river eligibility and emerald hilliness multiplier are retained. The world-height configuration is not changed.
 
-Big Globe regular ore features make one placement attempt per 16x16x16 chunk section; the configured chance controls whether that attempt succeeds. This differs from vanilla CountPlacement and is why some source ores use multiple independent features.
+### Create and Create Nuclear ores
 
-These are data-only worldgen compatibility entries. They affect newly generated chunks only; existing chunks are not retroactively populated with ores.
+Fix explicitly registers and configures:
+- Create Zinc: chance 0.72 in its existing Y band (-63 through 70); average vein radius 2.2.
+- Create Nuclear Uranium: original triangular Y profile retained, scaled by 0.72; average radius 1.9.
+- Create Nuclear Lead: two independent feature passes, each chance 0.405 in Y=-64..64; average radius 1.8.
+- Create Nuclear Autunite: chance 0.0072 in Y=-30..70; average radius 2.8.
+
+The five feature IDs are added through the existing additive `bigglobe:overworld/ores` tag. The feature definitions use the stone/deepslate ore-replaceable tags and the modded blocks supplied by Create and Create Nuclear.
+
+### Nether ores and Ancient Debris
+
+Fix now also overrides Big Globe's existing Nether features while preserving their original biome-tag conditions:
+- Nether Gold Less: chance 0.10; Nether Gold More: 0.20.
+- Nether Quartz Less: chance 0.10; Nether Quartz More: 0.20.
+- Average vein radius: gold 2.5; quartz 2.9.
+
+Both native Ancient Debris selectors (random Y and under-lava) retain their original Y sampling and validity checks; only their attempt gate is set to 5%.
+
+All these overrides are in the mod resource pack, not in the VanillaPlus datapack. They affect newly generated chunks only; already generated chunks are not retroactively populated. Independent ore generators from unrelated mods are not changed unless explicitly integrated here.
 
 ## Big Globe fauna compatibility
 

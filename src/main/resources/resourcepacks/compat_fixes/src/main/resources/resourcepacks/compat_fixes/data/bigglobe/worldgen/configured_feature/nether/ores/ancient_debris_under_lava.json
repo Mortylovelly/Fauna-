@@ -1,0 +1,16 @@
+{
+  "type": "bigglobe:script",
+  "config": {
+    "script": [
+      "int y = min(",
+      "random.nextInt(`bigglobe:nether/min_y`, world_traits.`bigglobe:lava_y`),",
+      "random.nextInt(`bigglobe:nether/min_y`, world_traits.`bigglobe:lava_y`)",
+      ")",
+      "return (",
+      "random.nextBoolean(0.05I) &&",
+      "y.isBetween[minValidYLevel, maxValidYLevel) &&",
+      "placeFeature(originX, y, originZ, 'bigglobe:nether/ores/ancient_debris')",
+      ")"
+    ]
+  }
+}

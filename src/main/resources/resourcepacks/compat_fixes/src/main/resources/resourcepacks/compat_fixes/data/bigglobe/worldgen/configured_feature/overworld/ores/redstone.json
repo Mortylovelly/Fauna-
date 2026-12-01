@@ -1,0 +1,20 @@
+{
+  "type": "bigglobe:ore",
+  "config": {
+    "seed": "redstone",
+    "blocks": {
+      "#bigglobe:stone_ore_replaceables": "minecraft:redstone_ore[lit=false]",
+      "#bigglobe:deepslate_ore_replaceables": "minecraft:deepslate_redstone_ore[lit=false]"
+    },
+    "chance": [
+      "double depth = `bigglobe:approximate_distance_below_surface`",
+      "return(depth >= 64.0L && depth <= 224.0L ? 0.0684L + (0.1539L - 0.0684L) * unmixLinear(64.0L, 224.0L, depth) : 0.0L)"
+    ],
+    "radius": {
+      "type": "average",
+      "min": 2.2,
+      "max": 7,
+      "average": 3.2
+    }
+  }
+}

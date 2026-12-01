@@ -1,0 +1,18 @@
+{
+  "type": "bigglobe:ore",
+  "config": {
+    "seed": "fauna_fix_createnuclear_autunite",
+    "blocks": {
+      "#bigglobe:stone_ore_replaceables": "createnuclear:autunite"
+    },
+    "chance": [
+      "return(y >= -30.0L && y <= 70.0L ? 0.0072L : 0.0L)"
+    ],
+    "radius": {
+      "type": "average",
+      "min": 2.3,
+      "max": 3.6,
+      "average": 2.8
+    }
+  }
+}

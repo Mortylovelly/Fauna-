@@ -1,0 +1,20 @@
+{
+  "type": "bigglobe:ore",
+  "config": {
+    "seed": "copper",
+    "blocks": {
+      "#bigglobe:stone_ore_replaceables": "minecraft:copper_ore",
+      "#bigglobe:deepslate_ore_replaceables": "minecraft:deepslate_copper_ore"
+    },
+    "chance": [
+      "double depth = `bigglobe:approximate_distance_below_surface`",
+      "return(depth >= 16.0L && depth <= 224.0L ? 0.0798L + (0.16625L - 0.0798L) * unmixLinear(16.0L, 224.0L, depth) : 0.0L)"
+    ],
+    "radius": {
+      "type": "average",
+      "min": 1.9,
+      "max": 5.8,
+      "average": 2.8
+    }
+  }
+}

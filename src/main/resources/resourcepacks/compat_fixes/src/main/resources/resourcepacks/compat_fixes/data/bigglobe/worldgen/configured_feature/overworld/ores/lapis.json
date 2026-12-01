@@ -1,0 +1,28 @@
+{
+  "type": "bigglobe:ore",
+  "config": {
+    "seed": "lapis",
+    "blocks": {
+      "#bigglobe:stone_ore_replaceables": "minecraft:lapis_ore",
+      "#bigglobe:deepslate_ore_replaceables": "minecraft:deepslate_lapis_ore"
+    },
+    "chance": [
+      "double depth = `bigglobe:approximate_distance_below_surface`",
+      "if (depth.isBetween[32.0L, 160.0L]:",
+      "if (world_traits.`bigglobe:exact_surface_y`.isBetween[y, world_traits.`bigglobe:sea_level`]:",
+      "return(0.04275L + 0.05985L * unmixLinear(32.0L, 160.0L, depth))",
+      ")",
+      "else if (world_traits.`bigglobe:in_river`:",
+      "return(0.04275L + 0.05985L * unmixLinear(32.0L, 160.0L, depth))",
+      ")",
+      ")",
+      "return(0.0L)"
+    ],
+    "radius": {
+      "type": "average",
+      "min": 2.5,
+      "max": 7,
+      "average": 3.7
+    }
+  }
+}

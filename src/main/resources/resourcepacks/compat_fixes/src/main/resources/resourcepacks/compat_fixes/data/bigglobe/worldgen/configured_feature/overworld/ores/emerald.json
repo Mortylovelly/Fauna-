@@ -1,0 +1,22 @@
+{
+  "type": "bigglobe:ore",
+  "config": {
+    "seed": "emerald",
+    "blocks": {
+      "#bigglobe:stone_ore_replaceables": "minecraft:emerald_ore",
+      "#bigglobe:deepslate_ore_replaceables": "minecraft:deepslate_emerald_ore"
+    },
+    "chance": [
+      "double depth = `bigglobe:approximate_distance_below_surface`",
+      "double hills = max(0.0L, min(1.0L, world_traits.`bigglobe:hilliness`))",
+      "return(depth >= 32.0L && depth <= 224.0L ? (0.012825L + 0.038475L * unmixLinear(32.0L, 224.0L, depth)) * hills : 0.0L)"
+    ],
+    "radius": {
+      "type": "average",
+      "min": 1.2,
+      "max": 3.5,
+      "average": 2.3
+    },
+    "core_chance": "0.25L"
+  }
+}

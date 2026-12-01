@@ -1,0 +1,16 @@
+{
+  "type": "bigglobe:ore",
+  "config": {
+    "seed": "gold_more",
+    "blocks": {
+      "minecraft:netherrack": "minecraft:nether_gold_ore"
+    },
+    "chance": "`bigglobe:nether/bubble`.biome.isIn('#bigglobe:nether_ores/gold_more') ? 0.20 : 0.0",
+    "radius": {
+      "type": "bigglobe:average",
+      "min": 1.8,
+      "max": 4.5,
+      "average": 2.5
+    }
+  }
+}
