@@ -7,13 +7,13 @@
       "#bigglobe:deepslate_ore_replaceables": "create:deepslate_zinc_ore"
     },
     "chance": [
-      "return(y >= -63.0L && y <= 70.0L ? 1.0L : 0.0L)"
+      "return(y >= -63.0L && y <= 70.0L ? 0.72L : 0.0L)"
     ],
     "radius": {
       "type": "average",
-      "min": 2.2,
-      "max": 2.6,
-      "average": 2.4
+      "min": 2,
+      "max": 2.4,
+      "average": 2.2
     }
   }
 }
