@@ -7,7 +7,7 @@
       "#bigglobe:deepslate_ore_replaceables": "createnuclear:deepslate_uranium_ore[lit=false]"
     },
     "chance": [
-      "return(0.95L * 0.72L * max(0.0L, min(1.0L, 2.0L * (1.0L - abs(y) / 64.0L))))"
+      "return(0.72L * max(0.0L, min(1.0L, 2.0L * (1.0L - abs(y) / 64.0L))))"
     ],
     "radius": {
       "type": "average",

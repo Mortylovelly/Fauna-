@@ -9,7 +9,7 @@ Targeted compatibility, fauna-balancing and stability fixes for the Mortylovelly
 - Fabric API: 0.92.12+1.20.1
 - Java bytecode target: 17
 - Gradle/Loom runtime: Java 21
-- Fix version: 0.4.19
+- Fix version: 0.4.20
 
 ## Big Globe ore compatibility
 
@@ -17,24 +17,24 @@ All Big Globe 5.3.2 ore overrides now live inside Fix's built-in `compat_fixes` 
 
 ### Overworld vanilla ores
 
-The current ore balance remains inside Fix's built-in `compat_fixes` resource pack. Chance curves were reduced in Fix 0.4.18. Fix 0.4.19 now reduces the physical radius of Big Globe ore spheres; all chance curves, seeds, block states, depth ranges and eligibility checks remain unchanged from 0.4.18.
+The current ore balance remains inside Fix's built-in `compat_fixes` resource pack. Fix 0.4.20 makes a small follow-up balance adjustment while preserving the previous depth curves, eligibility checks and sphere geometry except for the explicitly listed radius changes.
 
-- Coal, iron, copper and lapis chance curves are multiplied by 0.80 (20% fewer successful placement attempts).
-- Diamond, redstone and gold chance curves are multiplied by 0.95 (5% fewer successful placement attempts).
+- Coal and iron chance curves are multiplied by 0.82 (a 2.5% increase relative to 0.4.19); copper and lapis remain at 0.80.
+- Diamond chance is multiplied by 1.05 (a 10.5% increase relative to 0.4.19); redstone and gold remain at 0.95.
 - Emerald is unchanged, including its Big Globe hilliness multiplier.
-- Maximum chance after the reduction: coal 0.28728; iron 0.19152; copper 0.133; gold 0.09747; diamond 0.0568575; redstone 0.146205.
+- Current maximum chance: coal 0.294462; iron 0.196308; copper 0.133; gold 0.09747; diamond 0.0628425; redstone 0.146205.
 - Lapis remains restricted to its existing ocean/river eligibility conditions and minimum local depth 32; its reduced chance rises to a maximum of 0.08208 after depth 160.
 - The previous upper-depth clamps remain in place: coal/iron 224, copper 224 after depth 16, gold 192 after depth 64, diamond 224 after depth 96, redstone 224 after depth 64, emerald 224 after depth 32, and lapis 160 after depth 32. Chances plateau at their configured maxima rather than cutting off beneath tall mountains.
-- New Overworld average radii: coal 2.6 (was 3.2), iron 2.2 (2.7), copper 2.6 (2.8), diamond 1.6 (2.1), gold 2.5 (2.6), redstone 3.1 (3.2), lapis 3.6 (3.7), emerald 2.2 (2.3). Coal, iron and diamond also have their maximum radius capped more aggressively to prevent rare oversized spheres.
+- Current Overworld average radii: coal 2.6 (unchanged from 0.4.19), iron 2.2 (unchanged), copper 2.5 (was 2.6), diamond 1.7 (was 1.6), gold 2.5, redstone 3.0 (was 3.1), lapis 3.6, emerald 2.2. Coal and iron sphere sizes are unchanged; diamond grows slightly; copper and redstone shrink slightly.
 
 ### Create and Create Nuclear ores
 
-Fix explicitly registers and configures five supported Create/Create Nuclear ore feature passes. Their chance values were reduced by 5% in Fix 0.4.18; Fix 0.4.19 slightly reduces only their sphere radii. Existing Y bands, triangular profiles, seeds and replacement blocks are unchanged:
+Fix explicitly registers and configures five supported Create/Create Nuclear ore feature passes. Fix 0.4.20 reverses the earlier 5% chance reduction for these five feature passes, returning them to their pre-0.4.18 chance values. Their 0.4.19 sphere radii, existing Y bands, triangular profile, seeds and replacement blocks remain unchanged:
 
-- Create Zinc: chance 0.684 in its existing Y band (-63 through 70); average radius 2.1.
-- Create Nuclear Uranium: original triangular Y profile retained, scaled by 0.684; average radius 1.8.
-- Create Nuclear Lead: two independent feature passes, each chance 0.38475 in Y=-64..64; average radius 1.7.
-- Create Nuclear Autunite: chance 0.00684 in Y=-30..70; average radius 2.7.
+- Create Zinc: chance 0.72 in its existing Y band (-63 through 70); average radius 2.1.
+- Create Nuclear Uranium: original triangular Y profile retained, scaled by 0.72; average radius 1.8.
+- Create Nuclear Lead: two independent feature passes, each chance 0.405 in Y=-64..64; average radius 1.7.
+- Create Nuclear Autunite: chance 0.0072 in Y=-30..70; average radius 2.7.
 
 The five feature IDs are added through the existing additive `bigglobe:overworld/ores` tag. The feature definitions use the stone/deepslate ore-replaceable tags and the modded blocks supplied by Create and Create Nuclear.
 

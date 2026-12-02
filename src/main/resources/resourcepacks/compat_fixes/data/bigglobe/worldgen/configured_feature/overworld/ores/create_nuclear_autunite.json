@@ -6,7 +6,7 @@
       "#bigglobe:stone_ore_replaceables": "createnuclear:autunite"
     },
     "chance": [
-      "return(y >= -30.0L && y <= 70.0L ? 0.00684L : 0.0L)"
+      "return(y >= -30.0L && y <= 70.0L ? 0.0072L : 0.0L)"
     ],
     "radius": {
       "type": "average",
