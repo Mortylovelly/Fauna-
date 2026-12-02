@@ -9,7 +9,7 @@ Targeted compatibility, fauna-balancing and stability fixes for the Mortylovelly
 - Fabric API: 0.92.12+1.20.1
 - Java bytecode target: 17
 - Gradle/Loom runtime: Java 21
-- Fix version: 0.4.23
+- Fix version: 0.4.24
 
 ## Big Globe ore compatibility
 
@@ -52,7 +52,7 @@ Fix now also overrides Big Globe's existing Nether features while preserving the
 - Nether Quartz Less: chance 0.10; Nether Quartz More: 0.20.
 - New average sphere radii: Nether Gold 2.4 (was 2.5); Nether Quartz 2.8 (2.9). Maximum radii are also slightly reduced to limit oversized spheres.
 
-Both native Ancient Debris selectors (random Y and under-lava) retain their original Y sampling and validity checks; only their attempt gate is set to 5%. Big Globe implements this as a script placing a single block rather than a spherical `bigglobe:ore` feature, so there is no sphere radius to reduce.
+Both native Ancient Debris selectors retain their original Y sampling and validity checks. The full-height random-Y selector keeps its 5% attempt gate. The under-lava selector is reduced to 0.05% because its much shorter Y range (lava level 64 or 128 versus the 512-block Nether height) concentrates attempts near the floor; this leaves only a small additional amount near the bottom instead of a second full-strength source. Big Globe implements this as a script placing a single block rather than a spherical `bigglobe:ore` feature, so there is no sphere radius to reduce.
 
 All these overrides are in the mod resource pack, not in the VanillaPlus datapack. They affect newly generated chunks only; already generated chunks are not retroactively populated. Independent ore generators from unrelated mods are not changed unless explicitly integrated here.
 
@@ -120,3 +120,11 @@ GitHub Actions runs Gradle/Loom on Java 21 because Loom 1.17.21 requires that ru
 - Overworld diamond generation is driven by absolute Y, not the local mountain surface. The smooth chance ramp begins at Y=-70 and rises over 16 blocks; the depth curve then increases toward the bottom of the configured Overworld range, reaching the existing maximum at Y=-150. The separate Big Globe floating-island diamond feature is also gated against generation above Y=-70.
 - Create Nuclear Uranium is moved from its former Y=-64..64 profile to a smooth triangular distribution across Y=-150..-70. Its peak chance remains 0.72 and its average radius remains 1.8.
 - Overworld Lapis once again uses Big Globe's original ocean-floor / river-only eligibility. The 0–32 local-depth fade-in is retained, as are its ×0.80 chance multiplier and reduced 2.0/5.5/3.0 radius values.
+
+
+### Fix 0.4.24 — reduce bottom-heavy Ancient Debris
+
+- The regular full-height random-Y selector is unchanged at 5%.
+- The under-lava selector's gate is reduced from 5% to 0.05% (0.0005), while its original two-random-number minimum Y distribution, lava-level bound, validity checks and placement feature are preserved.
+- Big Globe 5.3.2 uses lava levels 64 and 128 for the relevant Nether bubble types. Against the 512-block Nether height, the short under-lava sampling interval made its equal 5% gate disproportionately dense near minY. The lower gate leaves an estimated ~4–8% extra attempt density at the floor relative to the unchanged full-height selector, depending on lava level; this is a formula-based estimate, not an in-game measurement.
+- No Overworld ores, Nether Gold/Quartz/Sulfur, world heights, terrain settings or other selectors changed.
