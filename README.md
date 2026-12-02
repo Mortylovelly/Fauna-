@@ -17,7 +17,7 @@ All Big Globe 5.3.2 ore overrides now live inside Fix's built-in `compat_fixes` 
 
 ### Overworld vanilla ores
 
-The current ore balance remains inside Fix's built-in `compat_fixes` resource pack. Fix 0.4.22 adds a small further increase to Overworld diamond chance and noticeably reduces Lapis sphere sizes in both the Overworld and End-island feature sets; other chance curves and eligibility conditions remain unchanged.
+The current ore balance remains inside Fix's built-in `compat_fixes` resource pack. Fix 0.4.22 removes the Overworld Lapis ocean/river-only restriction and softens abrupt shallow-depth starts for select ores. Maximum configured chances remain unchanged; the Lapis sphere reductions from 0.4.21 are preserved.
 
 - Coal and iron chance curves are multiplied by 0.82 (a 2.5% increase relative to 0.4.19); copper and lapis remain at 0.80.
 - Diamond chance remains multiplied by 1.15 (a further 9.52% increase relative to 0.4.20); redstone and gold remain at 0.95. The shallow starts of copper, diamond, gold, redstone and emerald now ramp up smoothly instead of switching from zero directly to their base chance.
