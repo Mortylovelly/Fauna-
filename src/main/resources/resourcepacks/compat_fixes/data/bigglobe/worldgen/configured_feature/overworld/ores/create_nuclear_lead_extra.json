@@ -7,7 +7,7 @@
       "#bigglobe:deepslate_ore_replaceables": "createnuclear:deepslate_lead_ore"
     },
     "chance": [
-      "return(y >= -64.0L && y <= 64.0L ? 0.405L : 0.0L)"
+      "return(y >= -64.0L && y <= 64.0L ? 0.38475L : 0.0L)"
     ],
     "radius": {
       "type": "average",

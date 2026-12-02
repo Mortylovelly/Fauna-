@@ -11,10 +11,10 @@
       "double oreDepth = min(160.0L, depth)",
       "if (depth >= 32.0L:",
       "if (world_traits.`bigglobe:exact_surface_y`.isBetween[y, world_traits.`bigglobe:sea_level`]:",
-      "return(0.04275L + 0.05985L * unmixLinear(32.0L, 160.0L, oreDepth))",
+      "return(0.8L * (0.04275L + 0.05985L * unmixLinear(32.0L, 160.0L, oreDepth)))",
       ")",
       "else if (world_traits.`bigglobe:in_river`:",
-      "return(0.04275L + 0.05985L * unmixLinear(32.0L, 160.0L, oreDepth))",
+      "return(0.8L * (0.04275L + 0.05985L * unmixLinear(32.0L, 160.0L, oreDepth)))",
       ")",
       ")",
       "return(0.0L)"
