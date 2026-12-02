@@ -9,7 +9,7 @@ Targeted compatibility, fauna-balancing and stability fixes for the Mortylovelly
 - Fabric API: 0.92.12+1.20.1
 - Java bytecode target: 17
 - Gradle/Loom runtime: Java 21
-- Fix version: 0.4.22
+- Fix version: 0.4.23
 
 ## Big Globe ore compatibility
 
@@ -17,22 +17,22 @@ All Big Globe 5.3.2 ore overrides now live inside Fix's built-in `compat_fixes` 
 
 ### Overworld vanilla ores
 
-The current ore balance remains inside Fix's built-in `compat_fixes` resource pack. Fix 0.4.22 removes the Overworld Lapis ocean/river-only restriction and softens abrupt shallow-depth starts for select ores. Maximum configured chances remain unchanged; the Lapis sphere reductions from 0.4.21 are preserved.
+The current ore balance remains inside Fix's built-in `compat_fixes` resource pack. Fix 0.4.23 restores the original Overworld Lapis ocean/river eligibility while retaining its smooth depth fade-in, and moves Overworld diamonds to an absolute deep-Y distribution so high mountains no longer lift their spawn range. Create Nuclear Uranium is moved into the same deep Y band.
 
 - Coal and iron chance curves are multiplied by 0.82 (a 2.5% increase relative to 0.4.19); copper and lapis remain at 0.80.
-- Diamond chance remains multiplied by 1.15 (a further 9.52% increase relative to 0.4.20); redstone and gold remain at 0.95. The shallow starts of copper, diamond, gold, redstone and emerald now ramp up smoothly instead of switching from zero directly to their base chance.
+- Diamond chance retains its ×1.15 multiplier, but now uses absolute Y instead of distance below the local surface: its chance smoothly starts at Y=-70, ramps in through Y=-86, and increases toward its configured maximum at Y=-150. It no longer receives a high-altitude boost from mountains. Redstone and gold remain at ×0.95; copper, gold, redstone and emerald keep their existing smooth shallow-depth ramps.
 - Emerald is unchanged, including its Big Globe hilliness multiplier.
 - Current maximum chance: coal 0.294462; iron 0.196308; copper 0.133; gold 0.09747; diamond 0.0688275; redstone 0.146205.
-- Lapis now generates across ordinary Overworld land as well as oceans and rivers; the old ocean/river-only gate was removed. Its chance ramps gradually from zero at local depth 0 to the former starting value at depth 32, then plateaus at a maximum of 0.08208 after depth 160. The ×0.80 multiplier is unchanged.
-- The previous upper-depth clamps remain in place: coal/iron 224, copper 224 after depth 16, gold 192 after depth 64, diamond 224 after depth 96, redstone 224 after depth 64, emerald 224 after depth 32, and lapis 160 after depth 32. Chances plateau at their configured maxima rather than cutting off beneath tall mountains. The lower-depth starts for copper (0–16), lapis/emerald (0–32), gold/redstone (32–64) and diamond (64–96) now use a linear fade-in, avoiding a sudden zero-to-base chance edge.
-- Current Overworld average radii: coal 2.6, iron 2.2, copper 2.5, diamond 1.7, gold 2.5, redstone 2.8, lapis 3.0 (was 3.6), emerald 2.2. Lapis min/max/average are reduced to 2.0/5.5/3.0; its chance and ocean/river eligibility are unchanged.
+- Overworld Lapis is again restricted to the original Big Globe locations: ocean floors and rivers. Its chance still ramps smoothly from zero at local depth 0 to the former starting value at depth 32, then reaches a maximum of 0.08208 after depth 160. The ×0.80 multiplier and reduced sphere radii are unchanged.
+- The previous upper-depth clamps remain in place for coal/iron (224), copper (224 after depth 16), gold (192 after depth 64), redstone (224 after depth 64), emerald (224 after depth 32), and Lapis (160 after depth 32). The smooth local-depth fade-ins for copper, Lapis, Emerald, Gold and Redstone remain. Diamond is the exception: it now uses absolute Y from -70 to -150, independent of mountain surface height.
+- Current Overworld average radii: coal 2.6, iron 2.2, copper 2.5, diamond 1.7, gold 2.5, redstone 2.8, lapis 3.0, emerald 2.2. Lapis min/max/average remain 2.0/5.5/3.0; ocean/river eligibility is restored and its smooth depth fade-in is retained.
 
 ### Create and Create Nuclear ores
 
 Fix explicitly registers and configures five supported Create/Create Nuclear ore feature passes. Fix 0.4.20 reverses the earlier 5% chance reduction for these five feature passes, returning them to their pre-0.4.18 chance values. Their 0.4.19 sphere radii, existing Y bands, triangular profile, seeds and replacement blocks remain unchanged:
 
 - Create Zinc: chance 0.72 in its existing Y band (-63 through 70); average radius 2.1.
-- Create Nuclear Uranium: original triangular Y profile retained, scaled by 0.72; average radius 1.8.
+- Create Nuclear Uranium: chance 0.72 with a smooth triangular Y profile from -150 to -70, peaking across -130..-90; average radius 1.8.
 - Create Nuclear Lead: two independent feature passes, each chance 0.405 in Y=-64..64; average radius 1.7.
 - Create Nuclear Autunite: chance 0.0072 in Y=-30..70; average radius 2.7.
 
@@ -113,3 +113,10 @@ gradle build --no-daemon
 ```
 
 GitHub Actions runs Gradle/Loom on Java 21 because Loom 1.17.21 requires that runtime. Java source and bytecode compatibility remain Java 17 (`options.release = 17`).
+
+
+### Fix 0.4.23 deep-ore boundaries
+
+- Overworld diamond generation is driven by absolute Y, not the local mountain surface. The smooth chance ramp begins at Y=-70 and rises over 16 blocks; the depth curve then increases toward the bottom of the configured Overworld range, reaching the existing maximum at Y=-150. The separate Big Globe floating-island diamond feature is also gated against generation above Y=-70.
+- Create Nuclear Uranium is moved from its former Y=-64..64 profile to a smooth triangular distribution across Y=-150..-70. Its peak chance remains 0.72 and its average radius remains 1.8.
+- Overworld Lapis once again uses Big Globe's original ocean-floor / river-only eligibility. The 0–32 local-depth fade-in is retained, as are its ×0.80 chance multiplier and reduced 2.0/5.5/3.0 radius values.

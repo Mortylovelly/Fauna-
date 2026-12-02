@@ -7,15 +7,15 @@
       "#bigglobe:deepslate_ore_replaceables": "minecraft:deepslate_diamond_ore"
     },
     "chance": [
-      "double depth = `bigglobe:approximate_distance_below_surface`",
-      "double oreDepth = min(224.0L, max(96.0L, depth))",
-      "double shallowRamp = max(0.0L, min(1.0L, (depth - 64.0L) / 32.0L))",
-      "return(1.15L * shallowRamp * (0.021375L + (0.05985L - 0.021375L) * unmixLinear(96.0L, 224.0L, oreDepth)))"
+      "double absoluteDepth = max(0.0L, -y)",
+      "double oreDepth = min(150.0L, max(70.0L, absoluteDepth))",
+      "double shallowRamp = max(0.0L, min(1.0L, (absoluteDepth - 70.0L) / 16.0L))",
+      "return(1.15L * shallowRamp * (0.021375L + (0.05985L - 0.021375L) * unmixLinear(70.0L, 150.0L, oreDepth)))"
     ],
     "radius": {
       "type": "average",
       "min": 1.05,
-      "max": 3,
+      "max": 3.0,
       "average": 1.7
     }
   }
