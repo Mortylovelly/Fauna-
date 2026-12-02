@@ -9,7 +9,7 @@ Targeted compatibility, fauna-balancing and stability fixes for the Mortylovelly
 - Fabric API: 0.92.12+1.20.1
 - Java bytecode target: 17
 - Gradle/Loom runtime: Java 21
-- Fix version: 0.4.21
+- Fix version: 0.4.22
 
 ## Big Globe ore compatibility
 
@@ -17,15 +17,15 @@ All Big Globe 5.3.2 ore overrides now live inside Fix's built-in `compat_fixes` 
 
 ### Overworld vanilla ores
 
-The current ore balance remains inside Fix's built-in `compat_fixes` resource pack. Fix 0.4.21 adds a small further increase to Overworld diamond chance and noticeably reduces Lapis sphere sizes in both the Overworld and End-island feature sets; other chance curves and eligibility conditions remain unchanged.
+The current ore balance remains inside Fix's built-in `compat_fixes` resource pack. Fix 0.4.22 adds a small further increase to Overworld diamond chance and noticeably reduces Lapis sphere sizes in both the Overworld and End-island feature sets; other chance curves and eligibility conditions remain unchanged.
 
 - Coal and iron chance curves are multiplied by 0.82 (a 2.5% increase relative to 0.4.19); copper and lapis remain at 0.80.
-- Diamond chance is multiplied by 1.15 (a further 9.52% increase relative to 0.4.20); redstone and gold remain at 0.95.
+- Diamond chance remains multiplied by 1.15 (a further 9.52% increase relative to 0.4.20); redstone and gold remain at 0.95. The shallow starts of copper, diamond, gold, redstone and emerald now ramp up smoothly instead of switching from zero directly to their base chance.
 - Emerald is unchanged, including its Big Globe hilliness multiplier.
 - Current maximum chance: coal 0.294462; iron 0.196308; copper 0.133; gold 0.09747; diamond 0.0688275; redstone 0.146205.
-- Lapis remains restricted to its existing ocean/river eligibility conditions and minimum local depth 32; its reduced chance rises to a maximum of 0.08208 after depth 160.
-- The previous upper-depth clamps remain in place: coal/iron 224, copper 224 after depth 16, gold 192 after depth 64, diamond 224 after depth 96, redstone 224 after depth 64, emerald 224 after depth 32, and lapis 160 after depth 32. Chances plateau at their configured maxima rather than cutting off beneath tall mountains.
-- Current Overworld average radii: coal 2.6, iron 2.2, copper 2.5, diamond 1.7, gold 2.5, redstone 3.0, lapis 3.0 (was 3.6), emerald 2.2. Lapis min/max/average are reduced to 2.0/5.5/3.0; its chance and ocean/river eligibility are unchanged.
+- Lapis now generates across ordinary Overworld land as well as oceans and rivers; the old ocean/river-only gate was removed. Its chance ramps gradually from zero at local depth 0 to the former starting value at depth 32, then plateaus at a maximum of 0.08208 after depth 160. The ×0.80 multiplier is unchanged.
+- The previous upper-depth clamps remain in place: coal/iron 224, copper 224 after depth 16, gold 192 after depth 64, diamond 224 after depth 96, redstone 224 after depth 64, emerald 224 after depth 32, and lapis 160 after depth 32. Chances plateau at their configured maxima rather than cutting off beneath tall mountains. The lower-depth starts for copper (0–16), lapis/emerald (0–32), gold/redstone (32–64) and diamond (64–96) now use a linear fade-in, avoiding a sudden zero-to-base chance edge.
+- Current Overworld average radii: coal 2.6, iron 2.2, copper 2.5, diamond 1.7, gold 2.5, redstone 2.8, lapis 3.0 (was 3.6), emerald 2.2. Lapis min/max/average are reduced to 2.0/5.5/3.0; its chance and ocean/river eligibility are unchanged.
 
 ### Create and Create Nuclear ores
 
@@ -41,7 +41,7 @@ The five feature IDs are added through the existing additive `bigglobe:overworld
 ### Big Globe End-island ores and Nether sulfur
 
 Fix also overrides Big Globe's other spherical ore features so their radius is consistent across the dimensions:
-- End/island feature set: Iron average radius 2.8 (was 3.5), Copper 3.4 (3.5), Gold 2.9 (3.0), Diamond 1.8 (2.5), Emerald 2.4 (2.5), Lapis 3.3 (was 3.9), Redstone 3.4 (3.5). End-island Lapis min/max/average are reduced to 2.4/6.2/3.3; chance script is unchanged. End-island Coal uses the already-overridden `bigglobe:overworld/ores/coal` feature.
+- End/island feature set: Iron average radius 2.8 (was 3.5), Copper 3.4 (3.5), Gold 2.9 (3.0), Diamond 1.8 (2.5), Emerald 2.4 (2.5), Lapis 3.3 (was 3.9), Redstone 3.2 (was 3.4). Overworld Redstone min/max/average are now 1.9/6.2/2.8. End-island Lapis min/max/average are 2.4/6.2/3.3; End-island Redstone min/max/average are reduced to 2.3/7.2/3.2 (was 2.4/7.6/3.4); both chance scripts are unchanged. End-island Coal uses the already-overridden `bigglobe:overworld/ores/coal` feature.
 - Big Globe Nether Sulfur Less/More: average radius 3.8 (was 4.0); the upper radius for Sulfur More is capped at 11.4 (was 12).
 - These additions copy the Big Globe 5.3.2 configured features and change only `config.radius`. Their seeds, block mappings, chance scripts and biome-tag eligibility are preserved.
 

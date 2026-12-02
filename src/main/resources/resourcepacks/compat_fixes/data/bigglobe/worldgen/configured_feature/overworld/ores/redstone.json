@@ -9,13 +9,14 @@
     "chance": [
       "double depth = `bigglobe:approximate_distance_below_surface`",
       "double oreDepth = min(224.0L, max(64.0L, depth))",
-      "return(0.95L * (depth >= 64.0L ? 0.0684L + (0.1539L - 0.0684L) * unmixLinear(64.0L, 224.0L, oreDepth) : 0.0L))"
+      "double shallowRamp = max(0.0L, min(1.0L, (depth - 32.0L) / 32.0L))",
+      "return(0.95L * shallowRamp * (0.0684L + (0.1539L - 0.0684L) * unmixLinear(64.0L, 224.0L, oreDepth)))"
     ],
     "radius": {
       "type": "average",
-      "min": 2.0,
-      "max": 6.5,
-      "average": 3.0
+      "min": 1.9,
+      "max": 6.2,
+      "average": 2.8
     }
   }
 }

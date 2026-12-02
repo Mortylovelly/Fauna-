@@ -34,9 +34,9 @@
     ],
     "radius": {
       "type": "average",
-      "min": 2.4,
-      "max": 7.6,
-      "average": 3.4
+      "min": 2.3,
+      "max": 7.2,
+      "average": 3.2
     }
   }
 }

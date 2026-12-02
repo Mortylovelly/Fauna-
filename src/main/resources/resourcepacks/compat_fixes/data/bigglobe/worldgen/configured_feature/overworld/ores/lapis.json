@@ -8,22 +8,15 @@
     },
     "chance": [
       "double depth = `bigglobe:approximate_distance_below_surface`",
-      "double oreDepth = min(160.0L, depth)",
-      "if (depth >= 32.0L:",
-      "if (world_traits.`bigglobe:exact_surface_y`.isBetween[y, world_traits.`bigglobe:sea_level`]:",
-      "return(0.8L * (0.04275L + 0.05985L * unmixLinear(32.0L, 160.0L, oreDepth)))",
-      ")",
-      "else if (world_traits.`bigglobe:in_river`:",
-      "return(0.8L * (0.04275L + 0.05985L * unmixLinear(32.0L, 160.0L, oreDepth)))",
-      ")",
-      ")",
-      "return(0.0L)"
+      "double oreDepth = min(160.0L, max(32.0L, depth))",
+      "double shallowRamp = max(0.0L, min(1.0L, depth / 32.0L))",
+      "return(0.8L * shallowRamp * (0.04275L + 0.05985L * unmixLinear(32.0L, 160.0L, oreDepth)))"
     ],
     "radius": {
       "type": "average",
-      "min": 2.0,
+      "min": 2,
       "max": 5.5,
-      "average": 3.0
+      "average": 3
     }
   }
 }
