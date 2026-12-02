@@ -9,7 +9,7 @@ Targeted compatibility, fauna-balancing and stability fixes for the Mortylovelly
 - Fabric API: 0.92.12+1.20.1
 - Java bytecode target: 17
 - Gradle/Loom runtime: Java 21
-- Fix version: 0.4.16
+- Fix version: 0.4.17
 
 ## Big Globe ore compatibility
 
@@ -22,7 +22,9 @@ The previous v22 datapack balance is now applied by Fix itself:
 - Iron, gold, diamond, redstone, lapis and emerald chance are an additional 5% lower than v21; compared with v20 the final chance multiplier is 0.855 (14.5% lower).
 - Coal vein average radius: 3.2 (reduced from 3.8); copper: 2.8 (reduced from 3.3).
 - Final average radii: iron 2.7, gold 2.6, diamond 2.1, redstone 3.2, lapis 3.7, emerald 2.3.
-- Original depth bands, surface-distance logic, lapis ocean/river eligibility and emerald hilliness multiplier are retained. The world-height configuration is not changed.
+- Original shallow-entry thresholds and chance progression are retained. The former upper depth cutoffs now clamp to the final configured chance instead of returning zero. Coal/Iron clamp at depth 224; Copper at 224 after depth 16; Gold at 192 after depth 64; Diamond and Redstone at 224 after depth 96/64; Emerald at 224 after depth 32. This keeps veins appearing deep below high mountains without increasing the chance beyond the already configured profile maximum.
+- Lapis keeps its ocean/river-only eligibility and minimum depth 32; its depth curve now plateaus after 160 rather than cutting off, so deep underwater/river rock is not silently excluded.
+- Emerald still scales with Big Globe hilliness. Ore chances continue to use approximate distance below the local surface; the world-height configuration is not changed.
 
 ### Create and Create Nuclear ores
 
