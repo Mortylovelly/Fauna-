@@ -14,9 +14,9 @@
     ],
     "radius": {
       "type": "average",
-      "min": 1.2,
-      "max": 3.5,
-      "average": 2.3
+      "min": 1.15,
+      "max": 3.3,
+      "average": 2.2
     },
     "core_chance": "0.25L"
   }
